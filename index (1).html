@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salon Met — Wien, 1. Bezirk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #0d0b09;
+    --bg2: #131008;
+    --fg: #f0ead8;
+    --fg-muted: #8c8272;
+    --gold: oklch(72% 0.09 68);
+    --gold-dim: oklch(55% 0.07 68);
+    --cream: #f5f0e4;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Jost', sans-serif;
+    --max: 1200px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    background: rgba(13,11,9,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    transition: background 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(13,11,9,0.97);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--fg);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-book {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--gold);
+    padding: 0.6rem 1.4rem;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .nav-book:hover { opacity: 0.85; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+  .hero-img {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://cdn1.treatwell.net/images/view/v2.i15501598.w1280.h800.xAB4662C3/');
+    background-size: cover;
+    background-position: center 30%;
+    transform: scale(1.04);
+    animation: heroZoom 8s ease forwards;
+  }
+  @keyframes heroZoom {
+    from { transform: scale(1.04); }
+    to   { transform: scale(1.00); }
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(13,11,9,0.55) 0%,
+      rgba(13,11,9,0.45) 35%,
+      rgba(13,11,9,0.92) 100%
+    );
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 3rem 5rem;
+    max-width: var(--max);
+    width: 100%;
+    margin: 0 auto;
+    animation: fadeUp 1.2s 0.3s both ease;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.8);
+  }
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.6);
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    color: rgba(240,234,216,0.9);
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.9);
+  }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; }
+  .btn-primary {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--gold);
+    padding: 0.85rem 2.2rem;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-ghost {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--fg); border-color: var(--fg-muted); }
+
+  /* ── RATING STRIP ── */
+  .rating-strip {
+    background: var(--bg2);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding: 1.5rem 3rem;
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .rating-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .rating-score {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .rating-stars { color: var(--gold); letter-spacing: 0.05em; font-size: 0.75rem; }
+  .rating-label { font-size: 0.72rem; letter-spacing: 0.1em; color: var(--fg-muted); text-transform: uppercase; }
+  .strip-divider { width: 1px; height: 2rem; background: rgba(255,255,255,0.08); }
+
+  /* ── SECTION BASICS ── */
+  section { padding: 7rem 3rem; }
+  .container { max-width: var(--max); margin: 0 auto; }
+  .section-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    display: block;
+  }
+  .about-img-badge {
+    position: absolute;
+    bottom: -1.5rem;
+    right: -1.5rem;
+    background: var(--gold);
+    color: var(--bg);
+    width: 7rem;
+    height: 7rem;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .about-img-badge strong { font-family: var(--serif); font-size: 1.5rem; font-weight: 300; display: block; }
+  .about-body {
+    font-size: 1rem;
+    color: rgba(240,234,216,0.7);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+  .about-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+  .feat {
+    padding: 1rem 0;
+    border-top: 1px solid rgba(255,255,255,0.07);
+  }
+  .feat-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+  .feat-text { font-size: 0.85rem; color: var(--fg-muted); }
+
+  /* ── SERVICES ── */
+  .services-section { background: var(--bg2); }
+  .services-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  .service-cat {
+    padding: 2.5rem;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .service-cat:hover { background: rgba(255,255,255,0.03); }
+  .service-cat-title {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .service-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.5rem 0;
+    font-size: 0.82rem;
+    color: var(--fg-muted);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .service-item:last-child { border-bottom: none; }
+  .service-price { color: var(--gold); font-weight: 400; white-space: nowrap; margin-left: 1rem; }
+
+  /* ── GALLERY ── */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto auto;
+    gap: 6px;
+  }
+  .gallery-item {
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+    aspect-ratio: 4/3;
+  }
+  .gallery-item:nth-child(1) img { aspect-ratio: unset; }
+  .gallery-item:hover img { transform: scale(1.04); }
+
+  /* Gallery lightbox */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(0,0,0,0.92);
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 90vw; max-height: 85vh; object-fit: contain; }
+
+  /* ── REVIEWS ── */
+  .reviews-section { background: var(--bg2); }
+  .reviews-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 4rem;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+  .reviews-big-score {
+    font-family: var(--serif);
+    font-size: 5rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .reviews-meta { font-size: 0.75rem; letter-spacing: 0.1em; color: var(--fg-muted); margin-top: 0.3rem; }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+  }
+  .review-card {
+    background: rgba(255,255,255,0.03);
+    padding: 2.2rem 2rem;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: background 0.3s;
+  }
+  .review-card:hover { background: rgba(255,255,255,0.055); }
+  .review-stars { color: var(--gold); font-size: 0.65rem; letter-spacing: 0.15em; margin-bottom: 1rem; }
+  .review-text {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+  }
+  .review-author {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .contact-info-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    align-items: flex-start;
+  }
+  .contact-icon {
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    color: var(--gold);
+    margin-top: 0.1rem;
+  }
+  .contact-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.2rem; }
+  .contact-value { font-size: 0.9rem; color: var(--fg); text-decoration: none; }
+  .contact-value:hover { color: var(--gold); }
+  .hours-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem 2rem;
+    margin-top: 0.5rem;
+  }
+  .hours-row { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--fg-muted); padding: 0.4rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .hours-day { color: var(--fg); }
+  .map-placeholder {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: var(--fg-muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .map-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 24px,
+      rgba(255,255,255,0.015) 24px,
+      rgba(255,255,255,0.015) 25px
+    );
+  }
+  .map-address {
+    position: relative;
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+  .map-note { position: relative; font-size: 0.7rem; color: var(--fg-muted); text-transform: uppercase; letter-spacing: 0.12em; }
+
+  /* ── BOOKING BANNER ── */
+  .booking-banner {
+    background: var(--gold);
+    padding: 5rem 3rem;
+    text-align: center;
+  }
+  .booking-banner .section-eyebrow { color: rgba(13,11,9,0.55); }
+  .booking-banner .section-title { color: var(--bg); margin-bottom: 2rem; }
+  .btn-dark {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: var(--bg);
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .btn-dark:hover { opacity: 0.85; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080604;
+    padding: 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .footer-logo { font-family: var(--serif); font-size: 1.3rem; color: var(--fg-muted); letter-spacing: 0.06em; }
+  .footer-note { font-size: 0.7rem; color: rgba(255,255,255,0.2); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── HAMBURGER ── */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    background: none;
+    border: none;
+  }
+  .hamburger span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: var(--fg);
+    transition: transform 0.3s, opacity 0.3s;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  /* Mobile drawer */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 64px; left: 0; right: 0; bottom: 0;
+    background: rgba(13,11,9,0.98);
+    z-index: 99;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--fg);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+  .mobile-menu .mobile-book {
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--gold);
+    padding: 0.9rem 2.2rem;
+    margin-top: 1rem;
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .nav-book { display: none; }
+    .hamburger { display: flex; }
+
+    section { padding: 4rem 1.25rem; }
+
+    .hero-content { padding: 0 1.25rem 4rem; }
+    .hero-title { font-size: clamp(3rem, 12vw, 5rem); }
+
+    .rating-strip {
+      gap: 1rem 2rem;
+      padding: 1.2rem 1.25rem;
+      justify-content: flex-start;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+    }
+    .strip-divider { display: none; }
+
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .about-img { aspect-ratio: 16/9; }
+    .about-img-badge { display: none; }
+    .about-features { grid-template-columns: 1fr; }
+
+    .services-intro { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .service-cat { padding: 1.8rem 1.25rem; }
+
+    .gallery-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+    }
+    .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+    .gallery-item img { aspect-ratio: 4/3; }
+
+    .reviews-header { flex-direction: column; align-items: flex-start; }
+    .reviews-grid { grid-template-columns: 1fr; gap: 1px; }
+    .review-card { padding: 1.8rem 1.25rem; }
+
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .hours-grid { grid-template-columns: 1fr; }
+    .map-placeholder { aspect-ratio: 3/2; }
+
+    .booking-banner { padding: 4rem 1.25rem; }
+    .booking-banner .section-title { font-size: 1.8rem; }
+
+    footer { flex-direction: column; text-align: center; padding: 2rem 1.25rem; gap: 0.5rem; }
+    footer .footer-note { font-size: 0.65rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Salon Met</a>
+  <ul class="nav-links">
+    <li><a href="#about">Über uns</a></li>
+    <li><a href="#services">Preise</a></li>
+    <li><a href="#gallery">Galerie</a></li>
+    <li><a href="#reviews">Stimmen</a></li>
+    <li><a href="#contact">Kontakt</a></li>
+  </ul>
+  <a href="https://buchung.treatwell.at/ort/salon-met/" target="_blank" class="nav-book">Jetzt buchen</a>
+  <button class="hamburger" id="hamburger" aria-label="Menü öffnen">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about" class="mobile-link">Über uns</a>
+  <a href="#services" class="mobile-link">Preise</a>
+  <a href="#gallery" class="mobile-link">Galerie</a>
+  <a href="#reviews" class="mobile-link">Stimmen</a>
+  <a href="#contact" class="mobile-link">Kontakt</a>
+  <a href="https://buchung.treatwell.at/ort/salon-met/" target="_blank" class="mobile-book">Jetzt buchen</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Wien, 1. Bezirk · Sonnenfelsgasse 3</p>
+    <h1 class="hero-title">Salon <em>Met</em></h1>
+    <p class="hero-sub">Haarschnitte, Colorationen und Pflege — präzise, typgerecht, mit Leidenschaft.</p>
+    <div class="hero-actions">
+      <a href="https://buchung.treatwell.at/ort/salon-met/" target="_blank" class="btn-primary">Online buchen</a>
+      <a href="#about" class="btn-ghost">Mehr erfahren</a>
+    </div>
+  </div>
+</section>
+
+<!-- RATING STRIP -->
+<div class="rating-strip">
+  <div class="rating-item">
+    <span class="rating-score">5,0</span>
+    <div>
+      <div class="rating-stars">★★★★★</div>
+      <div class="rating-label">Google Bewertung</div>
+    </div>
+  </div>
+  <div class="strip-divider"></div>
+  <div class="rating-item">
+    <div>
+      <div class="rating-score" style="font-size:1.4rem;">143</div>
+      <div class="rating-label">Rezensionen</div>
+    </div>
+  </div>
+  <div class="strip-divider"></div>
+  <div class="rating-item">
+    <div style="font-size:0.78rem; color: var(--fg-muted); max-width: 260px; line-height:1.5;">
+      Nähe <strong style="color:var(--fg)">Schwedenplatz</strong> — U1, U4 &amp; Bus direkt vor der Tür
+    </div>
+  </div>
+  <div class="strip-divider"></div>
+  <div class="rating-item">
+    <div style="font-size:0.78rem; color:var(--fg-muted); line-height:1.8;">
+      Mo – Sa &nbsp;<strong style="color:var(--fg)">10:00 – 20:00</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <img src="https://cdn1.treatwell.net/images/view/v2.i15501692.w1280.h800.x858DA2D5/" alt="Salon Met Interior" class="about-img" onerror="this.style.background='#1a1612';this.removeAttribute('src')">
+        <div class="about-img-badge">
+          <strong>1.</strong>
+          Bezirk<br>Wien
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:0.15s">
+        <p class="section-eyebrow">Über den Salon</p>
+        <h2 class="section-title">Dein Ort für <em>perfektes</em> Hairstyling</h2>
+        <p class="about-body">
+          Inhaber Met widmet sich jedem Gast mit voller Aufmerksamkeit. Er hört genau zu, berät typgerecht und setzt Wünsche präzise um — ohne unnötigen Längenverlust, mit hoher Kompetenz und echtem Gespür für Stil.
+        </p>
+        <p class="about-body">
+          Der Salon befindet sich im Herzen Wiens, nur einen Katzensprung vom Schwedenplatz entfernt. Freundliche Atmosphäre, kostenlose Getränke, WLAN und barrierefreier Zugang warten auf dich.
+        </p>
+        <div class="about-features">
+          <div class="feat">
+            <div class="feat-title">Expertise</div>
+            <div class="feat-text">Haarschnitte, Colorationen, Strähnen, Balayage</div>
+          </div>
+          <div class="feat">
+            <div class="feat-title">Produkte</div>
+            <div class="feat-text">L'Oréal Professional</div>
+          </div>
+          <div class="feat">
+            <div class="feat-title">Extras</div>
+            <div class="feat-text">Gratis Getränke &amp; WLAN, barrierefrei</div>
+          </div>
+          <div class="feat">
+            <div class="feat-title">Atmosphäre</div>
+            <div class="feat-text">Freundlich, modern, professionell</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services-section">
+  <div class="container">
+    <div class="services-intro">
+      <div>
+        <p class="section-eyebrow">Leistungen &amp; Preise</p>
+        <h2 class="section-title">Was wir <em>für dich</em> tun</h2>
+      </div>
+      <a href="https://buchung.treatwell.at/ort/salon-met/" target="_blank" class="btn-primary">Termin buchen</a>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-cat">
+        <div class="service-cat-title">Haarschnitte</div>
+        <div class="service-item"><span>Waschen, Schneiden &amp; Föhnen kurz</span><span class="service-price">45 €</span></div>
+        <div class="service-item"><span>Waschen, Schneiden &amp; Föhnen mittel</span><span class="service-price">49 €</span></div>
+        <div class="service-item"><span>Waschen, Schneiden &amp; Föhnen lang</span><span class="service-price">60 €</span></div>
+        <div class="service-item"><span>Herrenhaarschnitt</span><span class="service-price">27 €</span></div>
+        <div class="service-item"><span>Herrenhaarschnitt inkl. Bartrasur</span><span class="service-price">42 €</span></div>
+        <div class="service-item"><span>Kinderhaarschnitt</span><span class="service-price">21 €</span></div>
+      </div>
+      <div class="service-cat">
+        <div class="service-cat-title">Colorationen &amp; Strähnen</div>
+        <div class="service-item"><span>Ansatzfarbe</span><span class="service-price">45 €</span></div>
+        <div class="service-item"><span>Farbe komplett kurz</span><span class="service-price">60 €</span></div>
+        <div class="service-item"><span>Farbe komplett lang</span><span class="service-price">70 €</span></div>
+        <div class="service-item"><span>Balayage kurz</span><span class="service-price">75 €</span></div>
+        <div class="service-item"><span>Balayage mittel</span><span class="service-price">85 €</span></div>
+        <div class="service-item"><span>Balayage lang</span><span class="service-price">95 €</span></div>
+        <div class="service-item"><span>Ombré kurz / lang</span><span class="service-price">75–95 €</span></div>
+      </div>
+      <div class="service-cat">
+        <div class="service-cat-title">Föhnen, Bartpflege &amp; Mehr</div>
+        <div class="service-item"><span>Waschen &amp; Föhnen kurz</span><span class="service-price">35 €</span></div>
+        <div class="service-item"><span>Waschen &amp; Föhnen mittel</span><span class="service-price">40 €</span></div>
+        <div class="service-item"><span>Waschen &amp; Föhnen lang</span><span class="service-price">45 €</span></div>
+        <div class="service-item"><span>Bartrasur Nass</span><span class="service-price">20 €</span></div>
+        <div class="service-item"><span>Bartrasur Style</span><span class="service-price">15 €</span></div>
+        <div class="service-item"><span>Augenbrauen komplett</span><span class="service-price">15 €</span></div>
+        <div class="service-item"><span>Herren Gesichtsmaske</span><span class="service-price">9 €</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" style="padding-bottom: 0;">
+  <div class="container">
+    <p class="section-eyebrow reveal">Galerie</p>
+    <h2 class="section-title reveal" style="margin-bottom:3rem;">Einblicke in <em>unsere Arbeit</em></h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item" onclick="openLightbox('https://cdn1.treatwell.net/images/view/v2.i15501598.w1280.h800.xAB4662C3/')">
+      <img src="https://cdn1.treatwell.net/images/view/v2.i15501598.w1280.h800.xAB4662C3/" alt="Salon Met">
+    </div>
+    <div class="gallery-item" onclick="openLightbox('https://cdn1.treatwell.net/images/view/v2.i15501606.w1280.h800.x6A5D65F7/')">
+      <img src="https://cdn1.treatwell.net/images/view/v2.i15501606.w1280.h800.x6A5D65F7/" alt="Salon Met">
+    </div>
+    <div class="gallery-item" onclick="openLightbox('https://cdn1.treatwell.net/images/view/v2.i15501517.w1280.h800.x6B0EFB08/')">
+      <img src="https://cdn1.treatwell.net/images/view/v2.i15501517.w1280.h800.x6B0EFB08/" alt="Salon Met">
+    </div>
+    <div class="gallery-item" onclick="openLightbox('https://cdn1.treatwell.net/images/view/v2.i15402336.w1280.h800.x531383F6/')">
+      <img src="https://cdn1.treatwell.net/images/view/v2.i15402336.w1280.h800.x531383F6/" alt="Salon Met">
+    </div>
+    <div class="gallery-item" onclick="openLightbox('https://cdn1.treatwell.net/images/view/v2.i15402338.w1280.h800.xCB4110C3/')">
+      <img src="https://cdn1.treatwell.net/images/view/v2.i15402338.w1280.h800.xCB4110C3/" alt="Salon Met">
+    </div>
+    <div class="gallery-item" onclick="openLightbox('https://cdn1.treatwell.net/images/view/v2.i15501515.w1280.h800.x78E7A602/')">
+      <img src="https://cdn1.treatwell.net/images/view/v2.i15501515.w1280.h800.x78E7A602/" alt="Salon Met">
+    </div>
+    <div class="gallery-item" onclick="openLightbox('https://cdn1.treatwell.net/images/view/v2.i15501520.w1280.h800.xE5E2E7C4/')">
+      <img src="https://cdn1.treatwell.net/images/view/v2.i15501520.w1280.h800.xE5E2E7C4/" alt="Salon Met">
+    </div>
+    <div class="gallery-item" onclick="openLightbox('https://cdn1.treatwell.net/images/view/v2.i15501659.w1280.h800.x7FAB9212/')">
+      <img src="https://cdn1.treatwell.net/images/view/v2.i15501659.w1280.h800.x7FAB9212/" alt="Salon Met">
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="reviews-section" style="padding-top:7rem;">
+  <div class="container">
+    <div class="reviews-header">
+      <div>
+        <p class="section-eyebrow">Was Kunden sagen</p>
+        <h2 class="section-title">Echte <em>Stimmen</em></h2>
+      </div>
+      <div style="text-align:right;">
+        <div class="reviews-big-score">5,0</div>
+        <div class="rating-stars" style="font-size:0.9rem; text-align:right;">★★★★★</div>
+        <div class="reviews-meta">143 Google-Rezensionen</div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"He was fantastic — very thorough and took the time to be clear what we wanted. My hair came out beautifully."</p>
+        <div class="review-author">Christi S. &nbsp;·&nbsp; Local Guide</div>
+      </div>
+      <div class="review-card reveal" style="transition-delay:0.1s">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Sehr präzise, typgerecht, hört genau zu und setzt Wünsche exakt um. Kein unnötiger Längenverlust, hohe Kompetenz."</p>
+        <div class="review-author">Anonyme Kundin</div>
+      </div>
+      <div class="review-card reveal" style="transition-delay:0.2s">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Großartiger Haarschnitt und perfekter Blowout. Angenehme Atmosphäre — so verbringe ich gerne meine Mittagspause."</p>
+        <div class="review-author">Theresa B.</div>
+      </div>
+      <div class="review-card reveal" style="transition-delay:0.05s">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"He did a fantastic job — my last hairdresser ruined my hair and he saved it! A real professional who truly knows what he does."</p>
+        <div class="review-author">Domi Hejl</div>
+      </div>
+      <div class="review-card reveal" style="transition-delay:0.15s">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Salon Met ist wirklich ein sehr toller und professioneller Friseursalon! Ich war immer sehr zufrieden mit meinem Haarschnitt."</p>
+        <div class="review-author">Constantin Eberle</div>
+      </div>
+      <div class="review-card reveal" style="transition-delay:0.25s">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Wonderful service at a lovely salon in Vienna! Ahmad was very gracious and kind — I felt truly taken care of."</p>
+        <div class="review-author">Crystal D'Silva &nbsp;·&nbsp; Local Guide</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <p class="section-eyebrow">Kontakt &amp; Anfahrt</p>
+        <h2 class="section-title">Wir freuen uns <em>auf dich</em></h2>
+        <div style="margin-top:2.5rem;">
+          <div class="contact-info-row">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-label">Adresse</div>
+              <div class="contact-value">Sonnenfelsgasse 3, 1010 Wien</div>
+              <div style="font-size:0.78rem; color:var(--fg-muted); margin-top:0.2rem;">U-Bahn Schwedenplatz — 2 Gehminuten</div>
+            </div>
+          </div>
+          <div class="contact-info-row">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-label">Telefon</div>
+              <a href="tel:06609287896" class="contact-value">0660 928 7896</a>
+            </div>
+          </div>
+          <div class="contact-info-row">
+            <div class="contact-icon">✉</div>
+            <div>
+              <div class="contact-label">E-Mail</div>
+              <a href="/cdn-cgi/l/email-protection#8ee3efe0fdfde1bcbebfbbcee9e3efe7e2a0ede1e3" class="contact-value"><span class="__cf_email__" data-cfemail="096468677a7a663b39383c496e64686065276a6664">[email&#160;protected]</span></a>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:2.5rem;">
+          <div class="contact-label" style="margin-bottom:0.8rem;">Öffnungszeiten</div>
+          <div class="hours-grid">
+            <div class="hours-row"><span class="hours-day">Montag</span><span>10–20 Uhr</span></div>
+            <div class="hours-row"><span class="hours-day">Dienstag</span><span>10–20 Uhr</span></div>
+            <div class="hours-row"><span class="hours-day">Mittwoch</span><span>10–20 Uhr</span></div>
+            <div class="hours-row"><span class="hours-day">Donnerstag</span><span>10–20 Uhr</span></div>
+            <div class="hours-row"><span class="hours-day">Freitag</span><span>10–20 Uhr</span></div>
+            <div class="hours-row"><span class="hours-day">Samstag</span><span>10–20 Uhr</span></div>
+            <div class="hours-row"><span class="hours-day">Sonntag</span><span style="color:var(--fg-muted)">Geschlossen</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="map-placeholder reveal">
+        <div class="map-address">Sonnenfelsgasse 3<br>1010 Wien</div>
+        <div class="map-note">Karte · Google Maps öffnen</div>
+        <a href="https://maps.google.com/?q=Sonnenfelsgasse+3+Wien" target="_blank" class="btn-primary" style="margin-top:1.5rem; position:relative;">Auf Google Maps ansehen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING BANNER -->
+<div class="booking-banner">
+  <p class="section-eyebrow">Online-Buchung</p>
+  <h2 class="section-title">Dein nächster <em>Traumhaarschnitt</em><br>ist nur einen Klick entfernt.</h2>
+  <a href="https://buchung.treatwell.at/ort/salon-met/" target="_blank" class="btn-dark">Jetzt Termin buchen</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Salon Met</span>
+  <span class="footer-note">Sonnenfelsgasse 3 · 1010 Wien · Mo–Sa 10–20 Uhr</span>
+  <span class="footer-note">© 2026 Salon Met</span>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+  });
+  document.querySelectorAll('.mobile-link, .mobile-book').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Lightbox
+  function openLightbox(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+  // Tweaks
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+    "accentColor": "oklch(72% 0.09 68)",
+    "darkBg": "#0d0b09",
+    "heroPosition": "center 30%"
+  }/*EDITMODE-END*/;
+
+  let tweaks = { ...TWEAK_DEFAULTS };
+  function applyTweaks(t) {
+    document.documentElement.style.setProperty('--gold', t.accentColor);
+    document.documentElement.style.setProperty('--bg', t.darkBg);
+    document.querySelector('.hero-img').style.backgroundPosition = t.heroPosition;
+  }
+  applyTweaks(tweaks);
+
+  // Tweaks panel
+  const tweakPanel = document.createElement('div');
+  tweakPanel.id = 'tweaks-panel';
+  tweakPanel.style.cssText = `
+    display:none; position:fixed; bottom:1.5rem; right:1.5rem; z-index:999;
+    background:#1a1612; border:1px solid rgba(255,255,255,0.1); padding:1.5rem;
+    width:240px; font-family:'Jost',sans-serif; font-size:0.78rem; color:#f0ead8;
+  `;
+  tweakPanel.innerHTML = `
+    <div style="font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:oklch(72% 0.09 68); margin-bottom:1.2rem;">Tweaks</div>
+    <label style="display:block; margin-bottom:0.8rem;">
+      <span style="display:block; margin-bottom:0.3rem; color:#8c8272; font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase;">Akzentfarbe</span>
+      <select id="tw-accent" style="width:100%; background:#111; color:#f0ead8; border:1px solid rgba(255,255,255,0.1); padding:0.4rem; font-size:0.78rem;">
+        <option value="oklch(72% 0.09 68)">Gold (Standard)</option>
+        <option value="oklch(72% 0.09 150)">Salbei</option>
+        <option value="oklch(72% 0.09 300)">Rosa</option>
+        <option value="oklch(72% 0.09 220)">Blau</option>
+      </select>
+    </label>
+    <label style="display:block; margin-bottom:0.8rem;">
+      <span style="display:block; margin-bottom:0.3rem; color:#8c8272; font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase;">Hintergrund</span>
+      <select id="tw-bg" style="width:100%; background:#111; color:#f0ead8; border:1px solid rgba(255,255,255,0.1); padding:0.4rem; font-size:0.78rem;">
+        <option value="#0d0b09">Dunkel-Warm (Standard)</option>
+        <option value="#09090d">Dunkel-Kühl</option>
+        <option value="#0d0d0d">Reines Schwarz</option>
+      </select>
+    </label>
+  `;
+  document.body.appendChild(tweakPanel);
+  document.getElementById('tw-accent').addEventListener('change', e => {
+    tweaks.accentColor = e.target.value;
+    applyTweaks(tweaks);
+    window.parent.postMessage({ type: '__edit_mode_set_keys', edits: tweaks }, '*');
+  });
+  document.getElementById('tw-bg').addEventListener('change', e => {
+    tweaks.darkBg = e.target.value;
+    applyTweaks(tweaks);
+    window.parent.postMessage({ type: '__edit_mode_set_keys', edits: tweaks }, '*');
+  });
+
+  window.addEventListener('message', e => {
+    if (e.data?.type === '__activate_edit_mode') tweakPanel.style.display = 'block';
+    if (e.data?.type === '__deactivate_edit_mode') tweakPanel.style.display = 'none';
+  });
+  window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+</script>
+</body>
+</html>
